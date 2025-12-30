@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Mega-Sena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Simulador Mega-Sena</h1>
+
+        <h2>🔢 Inserir números manualmente</h2>
+        <form action="/resultado" method="post">
+            <input type="hidden" name="modo" value="manual">
+
+            <input
+                type="text"
+                name="numeros"
+                placeholder="Ex: 3 7 12 18 25 33 41 46 52 60"
+                required
+            >
+
+            <button type="submit">Analisar números</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>🤖 Gerar números automaticamente</h2>
+        <p>
+            Gera 10 números cujas combinações de
+            <strong>Sena, Quina </strong>
+            nunca ocorreram historicamente (random).
+        </p>
+
+        <form action="/resultado" method="post">
+            <input type="hidden" name="modo" value="simulador">
+            <button type="submit">Gerar conjunto inédito</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

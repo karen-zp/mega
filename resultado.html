@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Resultado da Análise</h1>
+
+        <h2>Números escolhidos</h2>
+        <ul>
+            {% for n in numeros %}
+                <li>
+                    <strong>{{ n.numero }}</strong> —
+                    Aparições: {{ n.freq }} —
+                    Atraso: {{ n.atraso }} concursos
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Combinações já sorteadas</h2>
+
+        <h3>Sena ({{ sena|length }})</h3>
+        <div class="combinacoes">
+            {% for c in sena %}
+                <div class="combo">{{ c }}</div>
+            {% endfor %}
+        </div>
+
+        <h3>Quina ({{ quina|length }})</h3>
+        <div class="combinacoes">
+            {% for c in quina %}
+                <div class="combo">{{ c }}</div>
+            {% endfor %}
+        </div>
+
+        <h3>Quadra ({{ quadra|length }})</h3>
+        <div class="combinacoes">
+            {% for c in quadra %}
+                <div class="combo">{{ c }}</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="/">← Voltar para nova análise</a>
+    </div>
+
+</div>
+
+</body>
+</html>
